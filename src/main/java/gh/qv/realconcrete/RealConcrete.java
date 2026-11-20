@@ -1,5 +1,6 @@
 package gh.qv.realconcrete;
 
+import gh.qv.realconcrete.block.ModBlocks;
 import gh.qv.realconcrete.item.ModItems;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -30,6 +31,7 @@ public class RealConcrete {
         NeoForge.EVENT_BUS.register(this);
 
         ModItems.register(modEventBus);
+        ModBlocks.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
@@ -46,6 +48,7 @@ public class RealConcrete {
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(ModItems.BUCKET_OF_LIQUID_CONCRETE);
+            event.accept(ModBlocks.LIQUID_CONCRETE);
         }
     }
 
