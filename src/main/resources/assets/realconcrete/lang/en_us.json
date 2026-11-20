@@ -1,0 +1,13 @@
+{
+  "itemGroup.realconcrete": "Example Mod Tab",
+  "block.realconcrete.example_block": "Example Block",
+  "item.realconcrete.example_item": "Example Item",
+
+  "realconcrete.configuration.title": "Real Concrete Configs",
+  "realconcrete.configuration.section.realconcrete.common.toml": "Real Concrete Configs",
+  "realconcrete.configuration.section.realconcrete.common.toml.title": "Real Concrete Configs",
+  "realconcrete.configuration.items": "Item List",
+  "realconcrete.configuration.logDirtBlock": "Log Dirt Block",
+  "realconcrete.configuration.magicNumberIntroduction": "Magic Number Text",
+  "realconcrete.configuration.magicNumber": "Magic Number"
+}
