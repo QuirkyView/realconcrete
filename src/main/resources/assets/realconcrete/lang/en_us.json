@@ -1,4 +1,6 @@
 {
+  "item.realconcrete.liquidconcretebucket": "Bucket of Liquid Concrete",
+
   "itemGroup.realconcrete": "Example Mod Tab",
   "block.realconcrete.example_block": "Example Block",
   "item.realconcrete.example_item": "Example Item",
