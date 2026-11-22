@@ -2,7 +2,6 @@ package gh.qv.realconcrete;
 
 import gh.qv.realconcrete.block.ModBlocks;
 import gh.qv.realconcrete.item.ModItems;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;

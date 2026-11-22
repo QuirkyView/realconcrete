@@ -18,7 +18,7 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> LIQUID_CONCRETE = registerBlock("liquid_concrete",
             () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(4f).requiresCorrectToolForDrops().sound(SoundType.MUD)));
+                    .strength(4f).noLootTable().sound(SoundType.MUD)));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block){
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);
