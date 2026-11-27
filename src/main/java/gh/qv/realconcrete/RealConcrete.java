@@ -1,14 +1,23 @@
 package gh.qv.realconcrete;
 
 import gh.qv.realconcrete.block.ModBlocks;
+import gh.qv.realconcrete.fluid.ModFluidTypes;
+import gh.qv.realconcrete.fluid.ModFluids;
 import gh.qv.realconcrete.item.ModItems;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
@@ -32,6 +41,9 @@ public class RealConcrete {
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
 
+        ModFluids.register(modEventBus);
+        ModFluidTypes.register(modEventBus);
+
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
 
@@ -45,9 +57,9 @@ public class RealConcrete {
 
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if(event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+        if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.BUCKET_OF_LIQUID_CONCRETE);
-            event.accept(ModBlocks.LIQUID_CONCRETE);
+            //event.accept(ModBlocks.LIQUID_CONCRETE);
         }
     }
 
@@ -55,5 +67,19 @@ public class RealConcrete {
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
 
+    }@EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
+    public static class ClientModEvents {
+        @SubscribeEvent
+        public static void onClientSetup(FMLClientSetupEvent event) {
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.SOURCE_LIQUID_CONCRETE.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.FLOWING_LIQUID_CONCRETE.get(), RenderType.translucent());
+        }
+
+        @SubscribeEvent
+        public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
+            event.registerFluidType(
+                    (IClientFluidTypeExtensions) ModFluidTypes.LIQUID_CONCRETE_FLUID_TYPE.get(),
+                    ModFluidTypes.LIQUID_CONCRETE_FLUID_TYPE);
+        }
     }
 }

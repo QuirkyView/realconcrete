@@ -14,7 +14,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
-        blockWithItem(ModBlocks.LIQUID_CONCRETE);
+//        blockWithItem(ModBlocks.LIQUID_CONCRETE);
     }
 
     private void blockWithItem(DeferredBlock<?> deferredBlock){

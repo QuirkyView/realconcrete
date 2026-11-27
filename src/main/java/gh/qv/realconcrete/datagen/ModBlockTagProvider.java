@@ -19,7 +19,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        tag(BlockTags.MINEABLE_WITH_SHOVEL)
-                .add(ModBlocks.LIQUID_CONCRETE.get());
+//        tag(BlockTags.MINEABLE_WITH_SHOVEL)
+//                .add(ModBlocks.LIQUID_CONCRETE.get());
     }
 }
