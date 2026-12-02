@@ -13,19 +13,19 @@ import org.joml.Vector2f;
 import org.joml.Vector3f;
 
 public class ModFluidTypes {
-    public static final ResourceLocation STILL_RL = ResourceLocation.withDefaultNamespace("block/purple_concrete_powder");
-    public static final ResourceLocation FLOWING_RL = ResourceLocation.withDefaultNamespace("block/lava_flow");
+    public static final ResourceLocation STILL_RL = ResourceLocation.withDefaultNamespace("block/light_gray_concrete_powder");
+    public static final ResourceLocation FLOWING_RL = ResourceLocation.withDefaultNamespace("block/light_gray_concrete_powder");
     public static final ResourceLocation OVERLAY_RL = ResourceLocation.withDefaultNamespace("block/water_overlay");
-    public static final ResourceLocation OCCLUSION_RL = ResourceLocation.withDefaultNamespace("textures/block/orange_concrete_powder.png");
+    public static final ResourceLocation OCCLUSION_RL = ResourceLocation.withDefaultNamespace("textures/block/light_gray_concrete_powder.png");
 
     public static final DeferredRegister<FluidType> FLUID_TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, RealConcrete.MOD_ID);
 
     public static final DeferredHolder<FluidType, FluidType> LIQUID_CONCRETE_FLUID_TYPE = register("liquid_concrete_fluid",
-            FluidType.Properties.create().canSwim(true).canDrown(false).canPushEntity(false).canExtinguish(false)
-                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.DOLPHIN_JUMP)
-                    .sound(SoundActions.BUCKET_FILL, SoundEvents.DOLPHIN_SPLASH),
-            0xFFFFFFFF, new Vector3f(0.5f, 0.5f, 0.5f), new Vector2f(0f, 0f));
+            FluidType.Properties.create().canSwim(false).canDrown(true).canPushEntity(false).canExtinguish(true).pathType(null).fallDistanceModifier(1)
+                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.MUD_PLACE)
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.MUD_BREAK),
+            0xFFFFFFFF, new Vector3f(0.67f, 0.67f, 0.67f), new Vector2f(0f, 0f));
 
     private static DeferredHolder<FluidType, FluidType> register(String name, FluidType.Properties properties, int tintColor, Vector3f fogColor, Vector2f fogDepth) {
         return FLUID_TYPES.register(name, () -> new BaseFluidType(STILL_RL, FLOWING_RL, OVERLAY_RL,

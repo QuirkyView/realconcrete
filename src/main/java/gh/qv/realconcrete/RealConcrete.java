@@ -1,6 +1,7 @@
 package gh.qv.realconcrete;
 
 import gh.qv.realconcrete.block.ModBlocks;
+import gh.qv.realconcrete.fluid.ModFluidInteractions;
 import gh.qv.realconcrete.fluid.ModFluidTypes;
 import gh.qv.realconcrete.fluid.ModFluids;
 import gh.qv.realconcrete.item.ModItems;
@@ -44,6 +45,8 @@ public class RealConcrete {
         ModFluids.register(modEventBus);
         ModFluidTypes.register(modEventBus);
 
+        modEventBus.addListener(this::commonSetup);
+
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
 
@@ -51,8 +54,8 @@ public class RealConcrete {
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 
-    private void commonSetup(FMLCommonSetupEvent event) {
-
+    private void commonSetup(final FMLCommonSetupEvent event) {
+        event.enqueueWork(ModFluidInteractions::register);
     }
 
     // Add the example block item to the building blocks tab

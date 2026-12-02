@@ -20,7 +20,7 @@ public class ModFluids {
 
     public static final BaseFlowingFluid.Properties LIQUID_CONCRETE_FLUID_PROPERTIES = new BaseFlowingFluid.Properties(
             ModFluidTypes.LIQUID_CONCRETE_FLUID_TYPE, SOURCE_LIQUID_CONCRETE, FLOWING_LIQUID_CONCRETE)
-            .slopeFindDistance(-1).levelDecreasePerBlock(1).tickRate(5)
+            .slopeFindDistance(5).levelDecreasePerBlock(1).tickRate(8)
             .block(ModBlocks.LIQUID_CONCRETE_BLOCK).bucket(ModItems.BUCKET_OF_LIQUID_CONCRETE);
 
     public static void register(IEventBus eventBus){
