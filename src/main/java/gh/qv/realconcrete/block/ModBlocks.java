@@ -20,7 +20,7 @@ public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(RealConcrete.MOD_ID);
 
     public static final DeferredBlock<LiquidBlock> LIQUID_CONCRETE_BLOCK = BLOCKS.register("liquid_concrete_block",
-        () -> new LiquidConcreteLiquidBlock(ModFluids.SOURCE_LIQUID_CONCRETE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).randomTicks()));
+        () -> new LiquidConcreteLiquidBlock(ModFluids.SOURCE_LIQUID_CONCRETE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block){
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);
