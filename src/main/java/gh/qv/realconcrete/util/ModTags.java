@@ -10,14 +10,14 @@ import net.minecraft.world.level.block.Block;
 
 public class ModTags {
     public static class Blocks {
+        public static final TagKey<Block> LIQUID_CONCRETE = createTag("liquid_concrete");
+
         private static TagKey<Block> createTag(String name){
             return BlockTags.create(ResourceLocation.fromNamespaceAndPath(RealConcrete.MOD_ID, name));
         }
     }
 
     public static class Items {
-        public static final TagKey<Item> BW_CONCRETE_POWDER = createTag("bw_concrete_powder");
-
         public static TagKey<Item> createTag(String name){
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath(RealConcrete.MOD_ID, name));
         }

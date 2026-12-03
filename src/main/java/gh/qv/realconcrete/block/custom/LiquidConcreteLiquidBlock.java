@@ -1,13 +1,17 @@
 package gh.qv.realconcrete.block.custom;
 
 import gh.qv.realconcrete.block.ModBlocks;
+import gh.qv.realconcrete.util.ModTags;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -17,8 +21,15 @@ import net.minecraft.world.level.material.FlowingFluid;
 import java.util.Random;
 
 public class LiquidConcreteLiquidBlock extends LiquidBlock {
-    public LiquidConcreteLiquidBlock(FlowingFluid fluid, Properties properties) {
+    private final DyeColor color;
+
+    public LiquidConcreteLiquidBlock(FlowingFluid fluid, Properties properties, DyeColor color) {
         super(fluid, properties);
+        this.color = color;
+    }
+
+    public DyeColor getColor(){
+        return this.color;
     }
 
     @Override
@@ -49,18 +60,47 @@ public class LiquidConcreteLiquidBlock extends LiquidBlock {
                 level.getBlockState(pos.east())};
         BlockState blockBelow = level.getBlockState(pos.below());
 
-        if (/*!blockBelow.canBeReplaced() && */!blockBelow.is(ModBlocks.LIQUID_CONCRETE_BLOCK.get())) {
+        if (/*!blockBelow.canBeReplaced() && */!(blockBelow.is(ModTags.Blocks.LIQUID_CONCRETE))) {
             for (int i = 0; i < 4; i++) {
                 if (/*adjacentBlock[i].canBeReplaced() ||*/
-                        (adjacentBlock[i].is(ModBlocks.LIQUID_CONCRETE_BLOCK.get()) && adjacentBlock[i].getValue(LEVEL) > liquidLevel)) {
+                        (adjacentBlock[i].is(ModTags.Blocks.LIQUID_CONCRETE) &&
+                                adjacentBlock[i].getValue(LEVEL) > liquidLevel)) {
                     break;
                 }
                 if (i == 3){
-                    level.setBlockAndUpdate(pos, Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState());
+                    level.setBlockAndUpdate(pos,
+                            BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(
+                                    color.getName() + "_concrete")).defaultBlockState());
                 }
             }
         }
 
         super.randomTick(state, level, pos, random);
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        BlockState[] adjacentBlock = {level.getBlockState(pos.north()),
+                level.getBlockState(pos.west()),
+                level.getBlockState(pos.south()),
+                level.getBlockState(pos.east())};
+        BlockState blockBelow = level.getBlockState(pos.below());
+
+        if (state.getFluidState().isSource() && !(blockBelow.is(ModTags.Blocks.LIQUID_CONCRETE))) {
+            for (int i = 0; i < 4; i++) {
+                if (adjacentBlock[i].canBeReplaced() ||
+                        (adjacentBlock[i].is(ModTags.Blocks.LIQUID_CONCRETE) &&
+                                !adjacentBlock[i].getFluidState().isSource())) {
+                    break;
+                }
+                if (i == 3) {
+                    level.setBlockAndUpdate(pos,
+                            BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(
+                                    color.getName() + "_concrete")).defaultBlockState());
+                }
+            }
+
+            super.tick(state, level, pos, random);
+        }
     }
 }

@@ -21,10 +21,10 @@ public class ModItemTagProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        tag(ModTags.Items.BW_CONCRETE_POWDER)
-                .add(Items.BLACK_CONCRETE_POWDER)
-                .add(Items.LIGHT_GRAY_CONCRETE_POWDER)
-                .add(Items.GRAY_CONCRETE_POWDER)
-                .add(Items.WHITE_CONCRETE_POWDER);
+//        tag(ModTags.Items.BW_CONCRETE_POWDER)
+//                .add(Items.BLACK_CONCRETE_POWDER)
+//                .add(Items.LIGHT_GRAY_CONCRETE_POWDER)
+//                .add(Items.GRAY_CONCRETE_POWDER)
+//                .add(Items.WHITE_CONCRETE_POWDER);
     }
 }

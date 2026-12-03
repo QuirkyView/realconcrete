@@ -2,9 +2,11 @@ package gh.qv.realconcrete.datagen;
 
 import gh.qv.realconcrete.RealConcrete;
 import gh.qv.realconcrete.block.ModBlocks;
+import gh.qv.realconcrete.util.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -19,7 +21,9 @@ public class ModBlockTagProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-//        tag(BlockTags.MINEABLE_WITH_SHOVEL)
-//                .add(ModBlocks.LIQUID_CONCRETE.get());
+        for (DyeColor color : DyeColor.values()){
+            tag(ModTags.Blocks.LIQUID_CONCRETE)
+                    .add(ModBlocks.LIQUID_CONCRETE_BLOCK.get(color).get());
+        }
     }
 }

@@ -1,0 +1,20 @@
+{
+  "values": [
+    "realconcrete:white_liquid_concrete_block",
+    "realconcrete:orange_liquid_concrete_block",
+    "realconcrete:magenta_liquid_concrete_block",
+    "realconcrete:light_blue_liquid_concrete_block",
+    "realconcrete:yellow_liquid_concrete_block",
+    "realconcrete:lime_liquid_concrete_block",
+    "realconcrete:pink_liquid_concrete_block",
+    "realconcrete:gray_liquid_concrete_block",
+    "realconcrete:light_gray_liquid_concrete_block",
+    "realconcrete:cyan_liquid_concrete_block",
+    "realconcrete:purple_liquid_concrete_block",
+    "realconcrete:blue_liquid_concrete_block",
+    "realconcrete:brown_liquid_concrete_block",
+    "realconcrete:green_liquid_concrete_block",
+    "realconcrete:red_liquid_concrete_block",
+    "realconcrete:black_liquid_concrete_block"
+  ]
+}

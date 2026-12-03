@@ -8,6 +8,7 @@ import gh.qv.realconcrete.item.ModItems;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.DyeColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -60,8 +61,10 @@ public class RealConcrete {
 
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if(event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.accept(ModItems.BUCKET_OF_LIQUID_CONCRETE);
+        if(event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
+            for (DyeColor color : DyeColor.values()){
+                event.accept(ModItems.BUCKET_OF_LIQUID_CONCRETE.get(color));
+            }
             //event.accept(ModBlocks.LIQUID_CONCRETE);
         }
     }
@@ -74,15 +77,19 @@ public class RealConcrete {
     public static class ClientModEvents {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
-            ItemBlockRenderTypes.setRenderLayer(ModFluids.SOURCE_LIQUID_CONCRETE.get(), RenderType.translucent());
-            ItemBlockRenderTypes.setRenderLayer(ModFluids.FLOWING_LIQUID_CONCRETE.get(), RenderType.translucent());
+            for (DyeColor color : DyeColor.values()) {
+                ItemBlockRenderTypes.setRenderLayer(ModFluids.LIQUID_CONCRETE_SOURCE.get(color).get(), RenderType.translucent());
+                ItemBlockRenderTypes.setRenderLayer(ModFluids.LIQUID_CONCRETE_FLOWING.get(color).get(), RenderType.translucent());
+            }
         }
 
         @SubscribeEvent
         public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
-            event.registerFluidType(
-                    (IClientFluidTypeExtensions) ModFluidTypes.LIQUID_CONCRETE_FLUID_TYPE.get(),
-                    ModFluidTypes.LIQUID_CONCRETE_FLUID_TYPE);
+            for (DyeColor color : DyeColor.values()){
+                event.registerFluidType(
+                    (IClientFluidTypeExtensions) ModFluidTypes.LIQUID_CONCRETE_FLUID_TYPE.get(color).get(),
+                    ModFluidTypes.LIQUID_CONCRETE_FLUID_TYPE.get(color));
+            }
         }
     }
 }
