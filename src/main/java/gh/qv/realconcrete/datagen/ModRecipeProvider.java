@@ -1,6 +1,7 @@
 package gh.qv.realconcrete.datagen;
 
 import gh.qv.realconcrete.RealConcrete;
+import gh.qv.realconcrete.fluid.ModFluidTypes;
 import gh.qv.realconcrete.item.ModItems;
 import gh.qv.realconcrete.item.crafting.LiquidConcreteRecipe;
 import net.minecraft.advancements.Advancement;
@@ -31,14 +32,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
     @Override
     protected void buildRecipes(RecipeOutput recipeOutput) {
         for (DyeColor color : DyeColor.values()){
-//            ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.BUCKET_OF_LIQUID_CONCRETE.get(color).get())
-//                    .requires(BuiltInRegistries.ITEM.get(ResourceLocation.withDefaultNamespace(color.getName() + "_concrete_powder")))
-//                    .requires(Items.WATER_BUCKET)
-//                    .requires(Items.CLAY_BALL, 2)
-//                    .group("liquid_concrete")
-//                    .unlockedBy("has_concrete_powder", has(Tags.Items.CONCRETE_POWDERS)).save(recipeOutput);
-
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(RealConcrete.MOD_ID, color.getName() + "_liquid_concrete_bucket");
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(RealConcrete.MOD_ID, color.getName() + "_liquid_concrete_bucket_manual_only");
             ItemStack result = new ItemStack(ModItems.BUCKET_OF_LIQUID_CONCRETE.get(color).get());
             NonNullList<Ingredient> ingredients = NonNullList.of(Ingredient.EMPTY,
                     Ingredient.of(BuiltInRegistries.ITEM.get(
