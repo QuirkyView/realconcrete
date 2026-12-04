@@ -25,12 +25,6 @@ public class ModFluidTypes {
     public static final DeferredRegister<FluidType> FLUID_TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, RealConcrete.MOD_ID);
 
-//    public static final DeferredHolder<FluidType, FluidType> LIQUID_CONCRETE_FLUID_TYPE = register("light_gray_liquid_concrete_fluid",
-//            FluidType.Properties.create().canSwim(false).canDrown(true).canPushEntity(false).canExtinguish(true).pathType(null).fallDistanceModifier(1)
-//                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.MUD_PLACE)
-//                    .sound(SoundActions.BUCKET_FILL, SoundEvents.MUD_BREAK),
-//            new Vector3f(0.67f, 0.67f, 0.67f), TEXTURE_RL("light_gray"));
-
     public static final Map<DyeColor, DeferredHolder<FluidType, FluidType>> LIQUID_CONCRETE_FLUID_TYPE =
             new EnumMap<>(DyeColor.class);
 
@@ -38,20 +32,22 @@ public class ModFluidTypes {
         for (DyeColor color : DyeColor.values()){
             String name = color.getName();
 
+
             DeferredHolder<FluidType, FluidType> fluidtype = register(
                     name + "_liquid_concrete_fluid", FluidType.Properties.create().canSwim(false).canDrown(true)
                             .canPushEntity(false).canExtinguish(true).pathType(null).fallDistanceModifier(1)
                             .sound(SoundActions.BUCKET_EMPTY, SoundEvents.MUD_PLACE)
-                            .sound(SoundActions.BUCKET_FILL, SoundEvents.MUD_BREAK),
-                    new Vector3f(), TEXTURE_RL(name));
+                            .sound(SoundActions.BUCKET_FILL, SoundEvents.MUD_BREAK), TEXTURE_RL(name));
 
             LIQUID_CONCRETE_FLUID_TYPE.put(color, fluidtype);
         }
     }
 
-    private static DeferredHolder<FluidType, FluidType> register(String name, FluidType.Properties properties, Vector3f fogColor, ResourceLocation resourceLocation) {
+    private static DeferredHolder<FluidType, FluidType> register(String name, FluidType.Properties properties,
+                                                                 ResourceLocation resourceLocation) {
         return FLUID_TYPES.register(name, () -> new BaseFluidType(resourceLocation, resourceLocation, OVERLAY_RL,
-                0xFFFFFFFF, fogColor, new Vector2f(0f, 0f), resourceLocation, properties));
+                0xFFFFFFFF, new Vector3f(0), new Vector2f(0f, 0f),
+                resourceLocation.withPrefix("textures/").withSuffix(".png"), properties));
     }
 
     public static void register(IEventBus eventBus){

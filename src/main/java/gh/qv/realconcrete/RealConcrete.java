@@ -5,6 +5,7 @@ import gh.qv.realconcrete.fluid.ModFluidInteractions;
 import gh.qv.realconcrete.fluid.ModFluidTypes;
 import gh.qv.realconcrete.fluid.ModFluids;
 import gh.qv.realconcrete.item.ModItems;
+import gh.qv.realconcrete.item.crafting.ModRecipes;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -45,6 +46,8 @@ public class RealConcrete {
 
         ModFluids.register(modEventBus);
         ModFluidTypes.register(modEventBus);
+
+        ModRecipes.SERIALIZERS.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
 

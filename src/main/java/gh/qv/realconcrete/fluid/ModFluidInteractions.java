@@ -9,22 +9,24 @@ import static gh.qv.realconcrete.fluid.ModFluidTypes.LIQUID_CONCRETE_FLUID_TYPE;
 
 public class ModFluidInteractions {
     public static void register() {
-        FluidInteractionRegistry.addInteraction(
-                LIQUID_CONCRETE_FLUID_TYPE.get(DyeColor.LIGHT_GRAY).get(),
-                new FluidInteractionRegistry.InteractionInformation(
-                        (level, currentPos, relativePos, fluidState) ->
-                                fluidState.is(FluidTags.WATER),
-                        Blocks.SAND.defaultBlockState()
-                )
-        );
+        for (DyeColor color : DyeColor.values()){
+            FluidInteractionRegistry.addInteraction(
+                    LIQUID_CONCRETE_FLUID_TYPE.get(color).get(),
+                    new FluidInteractionRegistry.InteractionInformation(
+                            (level, currentPos, relativePos, fluidState) ->
+                                    level.getFluidState(relativePos).is(FluidTags.WATER),
+                            Blocks.SAND.defaultBlockState()
+                    )
+            );
 
-        FluidInteractionRegistry.addInteraction(
-                LIQUID_CONCRETE_FLUID_TYPE.get(DyeColor.LIGHT_GRAY).get(),
-                new FluidInteractionRegistry.InteractionInformation(
-                        (level, currentPos, relativePos, fluidState) ->
-                                fluidState.is(FluidTags.LAVA),
-                        Blocks.GRAVEL.defaultBlockState()
-                )
-        );
+            FluidInteractionRegistry.addInteraction(
+                    LIQUID_CONCRETE_FLUID_TYPE.get(color).get(),
+                    new FluidInteractionRegistry.InteractionInformation(
+                            (level, currentPos, relativePos, fluidState) ->
+                                    level.getFluidState(relativePos).is(FluidTags.LAVA),
+                            Blocks.GRAVEL.defaultBlockState()
+                    )
+            );
+        }
     }
 }

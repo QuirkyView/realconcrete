@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "realconcrete:item/light_gray_liquid_concrete_bucket"
-  }
-}
