@@ -14,19 +14,8 @@ public class ModFluidInteractions {
                     LIQUID_CONCRETE_FLUID_TYPE.get(color).get(),
                     new FluidInteractionRegistry.InteractionInformation(
                             (level, currentPos, relativePos, fluidState) ->
-                                    level.getFluidState(relativePos).is(FluidTags.WATER),
-                            Blocks.SAND.defaultBlockState()
-                    )
-            );
-
-            FluidInteractionRegistry.addInteraction(
-                    LIQUID_CONCRETE_FLUID_TYPE.get(color).get(),
-                    new FluidInteractionRegistry.InteractionInformation(
-                            (level, currentPos, relativePos, fluidState) ->
                                     level.getFluidState(relativePos).is(FluidTags.LAVA),
-                            Blocks.GRAVEL.defaultBlockState()
-                    )
-            );
+                            Blocks.GRAVEL.defaultBlockState()));
         }
     }
 }

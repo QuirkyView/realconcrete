@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.Block;
 public class ModTags {
     public static class Blocks {
         public static final TagKey<Block> LIQUID_CONCRETE = createTag("liquid_concrete");
+        public static final TagKey<Block> CONCRETE = createTag("concrete");
 
         private static TagKey<Block> createTag(String name){
             return BlockTags.create(ResourceLocation.fromNamespaceAndPath(RealConcrete.MOD_ID, name));

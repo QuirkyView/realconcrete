@@ -4,7 +4,10 @@ import gh.qv.realconcrete.RealConcrete;
 import gh.qv.realconcrete.block.ModBlocks;
 import gh.qv.realconcrete.util.ModTags;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
@@ -24,6 +27,9 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         for (DyeColor color : DyeColor.values()){
             tag(ModTags.Blocks.LIQUID_CONCRETE)
                     .add(ModBlocks.LIQUID_CONCRETE_BLOCK.get(color).get());
+            tag(ModTags.Blocks.CONCRETE)
+                    .add(BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(
+                            color.getName() + "_concrete")));
         }
     }
 }
