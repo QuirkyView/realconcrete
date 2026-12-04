@@ -1,6 +1,5 @@
 package gh.qv.realconcrete.datagen;
 
-import com.google.common.base.CaseFormat;
 import gh.qv.realconcrete.RealConcrete;
 import gh.qv.realconcrete.item.ModItems;
 import net.minecraft.data.PackOutput;
@@ -22,6 +21,7 @@ public class ModLanguageProvider extends LanguageProvider {
 
             add(ModItems.BUCKET_OF_LIQUID_CONCRETE.get(color).get(),
                     "Bucket of " + name + "Liquid Concrete");
+            add("fluid_type.realconcrete." + color.getName() + "_liquid_concrete", name + "Liquid Concrete");
         }
 
         add("realconcrete.configuration.title","Real Concrete Configs");
