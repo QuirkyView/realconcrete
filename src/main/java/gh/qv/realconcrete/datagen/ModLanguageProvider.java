@@ -21,7 +21,7 @@ public class ModLanguageProvider extends LanguageProvider {
 
             add(ModItems.BUCKET_OF_LIQUID_CONCRETE.get(color).get(),
                     "Bucket of " + name + "Liquid Concrete");
-            add("fluid_type.realconcrete." + color.getName() + "_liquid_concrete", name + "Liquid Concrete");
+            add("fluid_type.realconcrete." + color.getName() + "_liquid_concrete_fluid", name + "Liquid Concrete");
         }
 
         add("realconcrete.configuration.title","Real Concrete Configs");
