@@ -2,8 +2,10 @@ package gh.qv.realconcrete.block.custom;
 
 import gh.qv.realconcrete.block.ModBlocks;
 import gh.qv.realconcrete.util.ModTags;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -21,6 +23,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FlowingFluid;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 import java.util.Random;
@@ -67,18 +70,20 @@ public class LiquidConcreteLiquidBlock extends LiquidBlock {
         BlockState blockAbove = level.getBlockState(pos.above());
 
         if (!blockBelow.isAir() && !blockBelow.is(ModTags.Blocks.LIQUID_CONCRETE)) {
-            boolean valid = true;
-            for (int i = 0; i < 4; i++) {
-                if (adjacentBlock[i].is(ModTags.Blocks.LIQUID_CONCRETE) && (
-                        blockAbove.is(ModTags.Blocks.LIQUID_CONCRETE) ||
-                                adjacentBlock[i].getValue(LEVEL) > liquidLevel)) {
-                    valid = adjacentBlock[i].getValue(LEVEL) == 8;
+            for (int i = 0, j = 0; i < 4; i++) {
+                if (adjacentBlock[i].is(ModTags.Blocks.LIQUID_CONCRETE)){
+                    if ((adjacentBlock[i].getValue(LEVEL) > liquidLevel && !(liquidLevel == 1 && adjacentBlock[i].getValue(LEVEL) == 8)) || (
+                            liquidLevel == 8 && blockAbove.is(ModTags.Blocks.LIQUID_CONCRETE) && adjacentBlock[i].getValue(LEVEL) == 1)){
+                        break;
+                    }
+                } else {
+                    j++;
                 }
-            }
-            if (valid) {
-                level.setBlockAndUpdate(pos,
-                        BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(
-                                color.getName() + "_concrete")).defaultBlockState());
+                if (i == 3 || j == 4) {
+                    level.setBlockAndUpdate(pos,
+                            BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(
+                                    color.getName() + "_concrete")).defaultBlockState());
+                }
             }
         }
 
