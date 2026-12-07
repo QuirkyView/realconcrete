@@ -4,4 +4,4 @@ Mix concrete powder with a bucket of water and some clay and you've got a bucket
 
 I had only basic knowledge of C# before starting on this project. [Kaupenjoe's](https://www.youtube.com/channel/UCbzPhyLcO8VP25dZ7kaUyAw) YouTube tutorials made this mod possible.
 
-<small>Project contains AI-generated content: Minor bug fixes</small>
+<sup><sup>Project contains AI-generated content: Minor bug fixes</sup></sup>
