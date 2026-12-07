@@ -1,25 +1,7 @@
+I had an idea I thought was neat and saw did not exist anywhere: liquid concrete!
 
-Installation information
-=======
+Mix concrete powder with a bucket of water and some clay and you've got a bucket of liquid concrete. Flows far but slow, also slows you down and isn't as pleasant as water to dive in. Hardens over time into regular vanilla concrete blocks and essentially makes them free. Just don't pour it where you don't want concrete, that'll make a mess just like real life too.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+I had only basic knowledge of C# before starting on this project. [Kaupenjoe's](https://www.youtube.com/channel/UCbzPhyLcO8VP25dZ7kaUyAw) YouTube tutorials made this mod possible.
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
-
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
-
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
-
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+<small>Project contains AI-generated content: Minor bug fixes</small>
